@@ -27,7 +27,7 @@ const confirm_delete_account = async (req) => {
     };
   }
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
   let res = await Profile.call(
     "confirm_delete_profile",
     {
@@ -58,7 +58,7 @@ const delete_account = async (req) => {
   let { headers, db, services } = req;
   let { profile } = headers;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
   let res = await Profile.call(
     "delete_profile",
     {},
@@ -98,7 +98,7 @@ const update_profile = async (req) => {
   let { updates } = body;
   let { debug } = gp.utils;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let res = await Profile.call(
     "update_profile",

@@ -4,7 +4,7 @@ dotenv.config();
 import GodProtocol from "godprotocol";
 
 import router from "./routes/index.js";
-import services_config, { gp_services_config } from "./services.config.js";
+import services_config from "./services.config.js";
 import {
   after_callback,
   before_callback,
@@ -25,10 +25,10 @@ let gp = new GodProtocol({
     db_name: "rushbox",
     db_url: process.env.MONGODB_URI,
   },
-  capabilities: gp_services_config,
+  services_config,
 });
 
-router(gp, { services_config });
+router(gp);
 
 gp.callback({
   after: after_callback,

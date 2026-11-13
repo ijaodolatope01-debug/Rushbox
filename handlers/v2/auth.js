@@ -15,7 +15,7 @@ const request_otp = async (req) => {
     };
   }
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
   let Rus_continuation_token = await db.folder("Rus:continuation_tokens");
 
   let is_signup = await Rus_continuation_token.findOne({
@@ -94,7 +94,7 @@ const signin = async (req) => {
   let { body, services, db } = req;
   let { code, phone } = body;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   if (phone === process.env.RUSHBOX_DEFAULT_PHONE) {
     if (!code || code !== process.env.RUSHBOX_DEFAULT_OTP) {
@@ -154,7 +154,7 @@ const email_signin = async (req) => {
   let { body, services } = req;
   let { social, details } = body;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let res = await Profile.call("signup", {
     social,
@@ -173,7 +173,7 @@ const update_phone = async (req) => {
   let { headers, db, body, services, gp } = req;
   let { phone } = body;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let call_update = async () => {
     let res = await Profile.call(
@@ -260,7 +260,7 @@ const update_email = async (req) => {
   let { authorization } = headers;
   let { social } = body;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let call_update = async () => {
     let res = await Profile.call(
@@ -338,7 +338,7 @@ const confirm_phone_update = async (req) => {
     };
   }
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let res = await Profile.call(
     "confirm_update_profile_identity",
@@ -374,7 +374,7 @@ const refresh_api_key = async (req) => {
   let { staging } = query;
 
   let res = await (
-    await services("profiles")
+    await services("identity")
   ).call(
     "refresh_profile_key",
     {
@@ -396,7 +396,7 @@ const retrieve_keys = async (req) => {
   let { context } = query;
 
   let res = await (
-    await services("profiles")
+    await services("identity")
   ).call(
     "retrieve_profile_keys",
     ["live", "staging"].includes(context)
@@ -414,7 +414,7 @@ const agent_signin = async (req) => {
   let { headers, services, body } = req;
   let { email, password } = body;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let res = await Profile.call("signin", {
     profile_type: process.env.ADMIN_PROFILE_TYPE,
@@ -431,7 +431,7 @@ const confirm_agent_signin = async (req) => {
   let { headers, services, body } = req;
   let { continuation_token, otp } = body;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let res = await Profile.call("two_factor_signin", {
     profile_type: process.env.ADMIN_PROFILE_TYPE,

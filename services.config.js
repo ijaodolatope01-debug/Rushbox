@@ -1,5 +1,5 @@
 const services_config = {
-  profiles: {
+  identity: {
     url: process.env.DEV //&& false
       ? "http://localhost:4000"
       : "https://profile-api.savvyaisolution.com",
@@ -22,15 +22,4 @@ const services_config = {
   },
 };
 
-const gp_services_config = {
-  identity: {
-    url: process.env.DEV //&& false
-      ? "http://localhost:4000"
-      : "https://profile-api.savvyaisolution.com",
-    uri: "profiles.savvyaisolution.com",
-    api_key: process.env.API_KEY,
-  },
-};
-
 export default services_config;
-export { gp_services_config };

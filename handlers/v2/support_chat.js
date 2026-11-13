@@ -453,7 +453,7 @@ const create_chat_agent = async (req) => {
   let { body, services } = req;
 
   let { fullname, email, password } = body || {};
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let res = await Profile.call("add_profile", {
     profile_type: process.env.ADMIN_PROFILE_TYPE,
@@ -471,7 +471,7 @@ const get_chat_agents = async (req) => {
   let { body, services, query } = req;
 
   let { limit, page } = query || {};
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   let res = await Profile.call(`get_profiles?limit=${limit}&page=${page}`, {
     profile_type: process.env.ADMIN_PROFILE_TYPE,
@@ -523,7 +523,7 @@ const assign_support_chat = async (req) => {
   let { platform } = headers;
   let { session_id, agent_id } = body || {};
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   /*
    * Verify support agent.

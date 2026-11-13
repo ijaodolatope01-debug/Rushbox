@@ -90,7 +90,7 @@ const courier_webhook_callback = async ({ order: payload, req }) => {
     debug("[EMAIL] Loading profile:", profile_id);
 
     const profile_result = await (
-      await req.services("profiles")
+      await req.services("identity")
     ).call("get_profile", {
       _id: profile_id,
     });

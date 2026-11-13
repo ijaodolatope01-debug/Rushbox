@@ -1,16 +1,16 @@
 const services = async (services_, gp) => {
-  if (!gp.utils.validateService(["profiles", "aimail"], services_)) return;
+  if (!gp.utils.validateService(["identity", "aimail"], services_)) return;
 
-  let { profiles, aimail, sockets } = services_;
+  let { identity, aimail, sockets } = services_;
 
   return {
-    profiles: {
+    identity: {
       api_version: "v3",
-      uri: profiles.uri,
-      local: profiles.local,
-      url: profiles.url,
-      profile_key: profiles.profile_key,
-      api_key: profiles.api_key,
+      uri: identity.uri,
+      local: identity.local,
+      url: identity.url,
+      profile_key: identity.profile_key,
+      api_key: identity.api_key,
     },
     aimail: {
       api_version: "v3",

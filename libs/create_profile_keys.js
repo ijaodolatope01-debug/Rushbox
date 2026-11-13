@@ -1,7 +1,7 @@
 const create_profile_keys = async (profile, req) => {
   let { services, headers } = req;
 
-  let Profile = await services("profiles");
+  let Profile = await services("identity");
 
   await Profile.call(
     "create_profile_key",

@@ -47,7 +47,7 @@ const get_all_users = async (req) => {
     throw new Error("USER_PROFILE_TYPE is not configured");
   }
 
-  const Profiles = await req.services("profiles");
+  const Profiles = await req.services("identity");
   const users = [];
   const limit = 100;
   let page = 1;
