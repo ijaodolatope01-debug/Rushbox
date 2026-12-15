@@ -199,11 +199,11 @@ const fetch_estimates = async (req) => {
 
   const estimates = await Promise.all([
     estimate_chowdeck(payload),
-    estimate_fez(payload),
-    estimate_kwik(payload),
     estimate_dellyman(payload),
     estimate_kwikpik(payload),
-    estimate_errandlr(payload),
+    // estimate_fez(payload),
+    // estimate_kwik(payload),
+    // estimate_errandlr(payload),
   ]);
 
   debug(estimates, "howw");

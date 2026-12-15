@@ -181,8 +181,6 @@ const add_courier_secrets = async (req) => {
   const { db, body } = req;
   const { courier_id, secrets } = body || {};
 
-  if (!courier_id) return { ok: false, message: "courier_id is required" };
-
   const courier = await get_courier_by_id(db, courier_id);
   if (!courier) return { ok: false, message: "Courier not found" };
 

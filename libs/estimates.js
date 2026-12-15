@@ -19,7 +19,7 @@ const DEFAULT_DURATION = "Same day";
 const applyCharges = (estimate) => {
   if (!estimate) return null;
 
-  const charge = estimate.price > 300 ? 500 : 300;
+  const charge = estimate.price > 300 ? 740 : 400;
   let total_price = Math.ceil(estimate.price) + charge;
 
   delete estimate.price;

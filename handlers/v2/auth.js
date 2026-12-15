@@ -18,6 +18,7 @@ const request_otp = async (req) => {
   let Profile = await services("identity");
   let Rus_continuation_token = await db.folder("Rus:continuation_tokens");
 
+  debug("requesting otp for phone", phone);
   let is_signup = await Rus_continuation_token.findOne({
     phone,
     type: "signup",
@@ -39,7 +40,7 @@ const request_otp = async (req) => {
       });
 
   debug(response, "how");
-  if (!response.ok) {
+  if (!response?.ok) {
     if (
       response.message === "Invalid credentials" ||
       response.message === "is signup" ||
@@ -61,25 +62,33 @@ const request_otp = async (req) => {
       });
     }
   }
+  debug(response, "response from identity service");
 
   if (response.ok) {
-    await Rus_continuation_token.updateOne(
-      {
-        phone,
-        type,
-      },
-      {
-        $set: {
-          data: response.data,
-          updated: Date.now(),
-          expiresAt: new Date(Date.now() + CONTINUATION_TOKEN_TTL),
+    debug(
+      await Rus_continuation_token.updateOne(
+        {
+          phone,
+          type,
         },
-        $setOnInsert: {
-          _id: crypto.randomUUID(),
-          created: Date.now(),
+        {
+          $set: {
+            data: response.data,
+            updated: Date.now(),
+            expiresAt: new Date(Date.now() + CONTINUATION_TOKEN_TTL),
+          },
+          $setOnInsert: {
+            _id: crypto.randomUUID(),
+            created: Date.now(),
+          },
         },
-      },
-      { upsert: true },
+        { upsert: true },
+      ),
+    );
+
+    debug(
+      await Rus_continuation_token.findOne({ phone, type }),
+      "continuation token value",
     );
   }
 
@@ -121,10 +130,13 @@ const signin = async (req) => {
         };
   }
 
+  debug("signing in with phone and code", phone, code);
+
   let Cont_tokens = await db.folder("Rus:continuation_tokens");
 
   let val = await Cont_tokens.findOne({ phone });
 
+  debug(val, "continuation token value");
   if (!val) {
     return {
       ok: false,
@@ -141,10 +153,14 @@ const signin = async (req) => {
     },
   );
 
+  debug(response, "response from identity service");
+
   if (response.ok) {
-    await Cont_tokens.deleteOne({
-      _id: val._id,
-    });
+    debug(
+      await Cont_tokens.deleteOne({
+        _id: val._id,
+      }),
+    );
   }
 
   return response;

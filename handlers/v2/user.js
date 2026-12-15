@@ -55,9 +55,11 @@ const confirm_delete_account = async (req) => {
 };
 
 const delete_account = async (req) => {
-  let { headers, db, services } = req;
+  let { headers, db, services, gp } = req;
+  let { debug } = gp.utils;
   let { profile } = headers;
 
+  debug(profile, "profile to delete");
   let Profile = await services("identity");
   let res = await Profile.call(
     "delete_profile",
@@ -65,25 +67,28 @@ const delete_account = async (req) => {
     { token: headers.authorization },
   );
 
+  debug(res, "response from identity service");
   if (res.ok) {
     let Rus_continuation_token = await db.folder(
       "Rus:continuation_tokens:delete_profile",
     );
 
-    await Rus_continuation_token.updateOne(
-      {
-        phone: profile.phone,
-      },
-      {
-        $set: {
-          data: res.data,
+    debug(
+      await Rus_continuation_token.updateOne(
+        {
+          phone: profile.phone,
         },
-        $setOnInsert: {
-          _id: crypto.randomUUID(),
-          created: Date.now(),
+        {
+          $set: {
+            data: res.data,
+          },
+          $setOnInsert: {
+            _id: crypto.randomUUID(),
+            created: Date.now(),
+          },
         },
-      },
-      { upsert: true },
+        { upsert: true },
+      ),
     );
   }
 
